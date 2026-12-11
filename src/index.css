@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Estilos SOLO para la página de ejemplos (index.html).
+   No forman parte de la librería compilada.
+   ========================================================================== */
+
+/* Misma paleta que dev-news (globals.css), para que los ejemplos se vean igual */
+:root {
+  --color-breaking-50: #fff0f0;
+  --color-breaking-400: #ff5757;
+  --color-breaking-500: #ff2323;
+  --color-breaking-600: #ff0000;
+  --color-breaking-700: #d70000;
+
+  --color-ink-50: #faf9f9;
+  --color-ink-100: #f5f4f4;
+  --color-ink-200: #e6e5e5;
+  --color-ink-300: #d5d2d3;
+  --color-ink-400: #8f8789;
+  --color-ink-500: #766e70;
+  --color-ink-600: #555050;
+  --color-ink-700: #433d3e;
+  --color-ink-800: #282526;
+  --color-ink-900: #1b1819;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-100);
+  color: var(--color-ink-900);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Evita ver las etiquetas sin estilo mientras carga el JavaScript */
+dn-badge:not(:defined),
+dn-favorite-button:not(:defined),
+dn-copy-button:not(:defined) {
+  visibility: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Estructura de la página
+   -------------------------------------------------------------------------- */
+.page-header {
+  background: var(--color-ink-900);
+  color: var(--color-ink-50);
+  padding: 2.5rem 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--color-ink-300);
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.component {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-ink-200);
+}
+
+.component > header {
+  margin-bottom: 1.25rem;
+}
+
+.component h2 {
+  margin: 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.25rem;
+  color: var(--color-breaking-600);
+}
+
+.component header p {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink-600);
+}
+
+.example {
+  border-top: 1px solid var(--color-ink-200);
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.example h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-500);
+}
+
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--color-ink-50);
+  border-radius: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.demo--dark {
+  background: var(--color-ink-900);
+  color: var(--color-ink-50);
+}
+
+.caption {
+  font-size: 0.8rem;
+  color: var(--color-ink-500);
+}
+
+/* Bloques de código de referencia */
+.code {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--color-ink-900);
+  color: var(--color-ink-100);
+  border-radius: 0.5rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Ejemplos concretos
+   -------------------------------------------------------------------------- */
+
+/* dn-badge: color cambiado con la variable */
+.badge-ink {
+  --color-breaking-600: var(--color-ink-800);
+}
+
+/* dn-badge: tamaño ajustado con ::part */
+.badge-small::part(badge) {
+  font-size: 0.7rem;
+  padding: 0.125rem 0.75rem;
+}
+
+/* dn-badge: simula el encabezado de sección de dev-news */
+.section-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-header a {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.section-header a:hover {
+  color: var(--color-breaking-600);
+}
+
+/* dn-favorite-button: recoloreado con la variable */
+.fav-ink {
+  --color-breaking-500: var(--color-ink-500);
+}
+
+/* dn-favorite-button: tarjeta de ejemplo */
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: 28rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid var(--color-ink-200);
+  border-radius: 0.75rem;
+}
+
+.card strong {
+  display: block;
+}
+
+.status {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--color-ink-600);
+}
+
+/* dn-copy-button: bloque de código como en un tutorial */
+.code-block {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 1rem;
+  padding-right: 6rem;
+  background: var(--color-ink-900);
+  color: var(--color-ink-50);
+  border-radius: 0.75rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+
+.code-block dn-copy-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  /* <pre> hereda white-space: pre al interior del botón; aquí se corrige */
+  white-space: normal;
+}
+
+/* dn-copy-button: registro de eventos */
+.log {
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  min-height: 3rem;
+  background: white;
+  border: 1px dashed var(--color-ink-300);
+  border-radius: 0.5rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.log:empty::before {
+  content: 'Copia algo para ver el evento dn-copy aquí';
+  color: var(--color-ink-400);
+}

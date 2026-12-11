@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dev-ui · Ejemplos</title>
+    <link rel="stylesheet" href="./src/index.css" />
+    <!-- Un solo archivo registra todos los componentes -->
+    <script type="module" src="/src/index.ts"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>dev-ui</h1>
+      <p>Componentes web con Lit para dev-news</p>
+    </header>
+
+    <main>
+      <!-- ================================================================
+           dn-badge
+           ================================================================ -->
+      <section class="component" id="dn-badge">
+        <header>
+          <h2>&lt;dn-badge&gt;</h2>
+          <p>Etiqueta para categorías o tipos de nota. El texto va en el slot.</p>
+        </header>
+
+        <div class="example">
+          <h3>Variantes</h3>
+          <div class="demo">
+            <dn-badge>Desarrollo</dn-badge>
+            <dn-badge variant="outline">IA</dn-badge>
+          </div>
+          <pre class="code"><code>&lt;dn-badge&gt;Desarrollo&lt;/dn-badge&gt;
+&lt;dn-badge variant="outline"&gt;IA&lt;/dn-badge&gt;</code></pre>
+        </div>
+
+        <div class="example">
+          <h3>Personalización desde afuera</h3>
+          <div class="demo">
+            <dn-badge class="badge-ink">Industria</dn-badge>
+            <dn-badge class="badge-ink" variant="outline">Cloud y DevOps</dn-badge>
+            <dn-badge class="badge-small">Tutorial</dn-badge>
+          </div>
+          <pre class="code"><code>/* Cambiar el color con la variable */
+.badge-ink { --color-breaking-600: var(--color-ink-800); }
+
+/* Ajustar el span interno con ::part */
+.badge-small::part(badge) { font-size: .7rem; padding: .125rem .75rem; }</code></pre>
+        </div>
+
+        <div class="example">
+          <h3>En contexto: encabezado de sección</h3>
+          <div class="demo">
+            <div class="section-header">
+              <dn-badge>Ciberseguridad</dn-badge>
+              <a href="#dn-badge">ver más</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3>Cambiar la propiedad desde JavaScript</h3>
+          <div class="demo">
+            <dn-badge id="badge-toggle">Haz clic en el botón</dn-badge>
+            <button type="button" id="badge-toggle-btn">Alternar variant</button>
+            <span class="caption">Con <code>reflect: true</code> el atributo cambia en DevTools.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           dn-favorite-button
+           ================================================================ -->
+      <section class="component" id="dn-favorite-button">
+        <header>
+          <h2>&lt;dn-favorite-button&gt;</h2>
+          <p>
+            Botón de corazón. Solo muestra el estado: quien lo usa escucha el
+            <code>click</code> y cambia <code>active</code>.
+          </p>
+        </header>
+
+        <div class="example">
+          <h3>Estados</h3>
+          <div class="demo">
+            <dn-favorite-button></dn-favorite-button>
+            <span class="caption">normal</span>
+            <dn-favorite-button active></dn-favorite-button>
+            <span class="caption">active</span>
+            <dn-favorite-button disabled></dn-favorite-button>
+            <span class="caption">disabled</span>
+            <dn-favorite-button class="fav-ink" active></dn-favorite-button>
+            <span class="caption">color personalizado</span>
+          </div>
+          <pre class="code"><code>&lt;dn-favorite-button&gt;&lt;/dn-favorite-button&gt;
+&lt;dn-favorite-button active&gt;&lt;/dn-favorite-button&gt;
+&lt;dn-favorite-button disabled&gt;&lt;/dn-favorite-button&gt;</code></pre>
+        </div>
+
+        <div class="example">
+          <h3>Interactivo: el estado lo maneja la página</h3>
+          <div class="demo">
+            <article class="card">
+              <div>
+                <strong>Next.js 16 y Cache Components</strong>
+                <span class="status" id="fav-status">active = false</span>
+              </div>
+              <dn-favorite-button id="fav"></dn-favorite-button>
+            </article>
+          </div>
+          <pre class="code"><code>const fav = document.querySelector('#fav')
+fav.addEventListener('click', () =&gt; {
+  fav.active = !fav.active
+})</code></pre>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           dn-copy-button
+           ================================================================ -->
+      <section class="component" id="dn-copy-button">
+        <header>
+          <h2>&lt;dn-copy-button&gt;</h2>
+          <p>
+            Copia <code>value</code> al portapapeles, muestra "Copiado ✓" 2
+            segundos y dispara el evento <code>dn-copy</code>.
+          </p>
+        </header>
+
+        <div class="example">
+          <h3>Solo</h3>
+          <div class="demo">
+            <dn-copy-button value="npm install lit"></dn-copy-button>
+            <span class="caption">Copia: <code>npm install lit</code></span>
+          </div>
+          <pre class="code"><code>&lt;dn-copy-button value="npm install lit"&gt;&lt;/dn-copy-button&gt;</code></pre>
+        </div>
+
+        <div class="example">
+          <h3>En un bloque de código</h3>
+          <div class="demo">
+            <pre class="code-block"><dn-copy-button
+  value="npm create vite@latest dev-ui -- --template lit-ts"
+></dn-copy-button><code>npm create vite@latest dev-ui -- --template lit-ts</code></pre>
+
+            <pre class="code-block"><dn-copy-button id="copy-snippet"></dn-copy-button><code id="snippet">import { LitElement, html } from 'lit'
+
+export class MyElement extends LitElement {
+  render() {
+    return html`&lt;p&gt;Hola&lt;/p&gt;`
+  }
+}</code></pre>
+            <span class="caption">
+              El segundo toma su <code>value</code> del texto del bloque con JavaScript.
+            </span>
+          </div>
+        </div>
+
+        <div class="example">
+          <h3>Evento dn-copy</h3>
+          <div class="demo">
+            <ul class="log" id="copy-log"></ul>
+          </div>
+          <pre class="code"><code>document.addEventListener('dn-copy', (e) =&gt; {
+  console.log('Se copió:', e.detail.value)
+})</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      // dn-badge: alternar la variante desde JavaScript
+      const badge = document.querySelector('#badge-toggle')
+      document.querySelector('#badge-toggle-btn').addEventListener('click', () => {
+        badge.variant = badge.variant === 'solid' ? 'outline' : 'solid'
+      })
+
+      // dn-favorite-button: la página guarda el estado
+      const fav = document.querySelector('#fav')
+      const favStatus = document.querySelector('#fav-status')
+      fav.addEventListener('click', () => {
+        fav.active = !fav.active
+        favStatus.textContent = `active = ${fav.active}`
+      })
+
+      // dn-copy-button: el value sale del contenido del bloque
+      document.querySelector('#copy-snippet').value =
+        document.querySelector('#snippet').textContent
+
+      // dn-copy-button: escuchar el evento que sale del Shadow DOM
+      const log = document.querySelector('#copy-log')
+      document.addEventListener('dn-copy', (e) => {
+        const item = document.createElement('li')
+        const time = new Date().toLocaleTimeString()
+        const text = e.detail.value.split('\n')[0]
+        item.textContent = `[${time}] dn-copy → "${text}${e.detail.value.includes('\n') ? '…' : ''}"`
+        log.prepend(item)
+      })
+    </script>
+  </body>
+</html>
